@@ -356,4 +356,6 @@ app.patch('/api/admin/reports/:id', requireAdmin, (req, res) => {
 app.use('/media', express.static(MEDIA_DIR, { dotfiles: 'deny', fallthrough: false, setHeaders: res => { res.setHeader('X-Content-Type-Options', 'nosniff'); res.setHeader('Cache-Control', 'private, max-age=3600'); } }));
 app.get('/', (req, res) => res.sendFile(path.join(__dirname, 'index.html')));
 app.use(express.static(path.join(__dirname, 'public'), { dotfiles: 'deny' }));
+app.get('/styles.css', (req, res) => res.sendFile(path.join(__dirname, 'styles.css')));
+app.get('/app.js', (req, res) => res.sendFile(path.join(__dirname, 'app.js')));
 app.listen(PORT, () => console.log(`PIREX V18 prêt sur http://localhost:${PORT}`));
