@@ -1,0 +1,5 @@
+const CACHE = "pirex-static-v13";
+const ASSETS = ["/styles.css", "/app.js", "/icon.svg", "/app.webmanifest"];
+self.addEventListener("install", event => { event.waitUntil(caches.open(CACHE).then(cache => cache.addAll(ASSETS))); self.skipWaiting(); });
+self.addEventListener("activate", event => { event.waitUntil(caches.keys().then(keys => Promise.all(keys.filter(key => key.startsWith("pirex-static-") && key !== CACHE).map(key => caches.delete(key))))); self.clients.claim(); });
+self.addEventListener("fetch", event => { const url = new URL(event.request.url); if (event.request.method !== "GET" || url.origin !== self.location.origin || url.pathname.startsWith("/api/") || url.pathname.startsWith("/uploads/") || event.request.mode === "navigate") return; if (["style", "script", "image", "font"].includes(event.request.destination) || url.pathname.endsWith(".webmanifest")) { event.respondWith(caches.match(event.request).then(cached => cached || fetch(event.request).then(response => { if (response.ok) { const copy=response.clone(); caches.open(CACHE).then(cache=>cache.put(event.request,copy)); } return response; }))); } });

@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#090611"><title>PIREX Studio — Administration</title>
+<link rel="stylesheet" href="styles.css"><link rel="stylesheet" href="admin.css">
+<meta name="theme-color" content="#090611"><link rel="manifest" href="app.webmanifest"><link rel="icon" href="icon.svg" type="image/svg+xml"></head>
+<body class="admin-body">
+<header class="topbar admin-topbar">
+ <a class="brand" href="index.html"><span class="brand-mark">P</span><span>PIREX <em>STUDIO</em></span></a>
+ <span class="admin-badge">ESPACE ADMINISTRATEUR · V18</span>
+ <span id="adminIdentity" class="admin-identity">Vérification de la session…</span>
+ <button id="adminLogout" class="back-link" type="button">Déconnexion</button>
+</header>
+<main class="admin-main">
+ <section class="admin-welcome"><div><span class="section-kicker">PIREX CONTROL CENTER</span><h1>Tableau de bord</h1><p>Gérez le catalogue, les chaînes et les espaces publicitaires de PIREX.</p></div><span class="demo-pill">CATALOGUE SERVEUR</span></section>
+ <section class="stats-grid">
+  <article class="stat-card"><span>Contenus au catalogue</span><strong id="statTitles">10</strong><small>Exemples de démonstration</small></article>
+  <article class="stat-card"><span>Chaînes TV</span><strong>6</strong><small>Chaînes fictives</small></article>
+  <article class="stat-card"><span>Emplacements pub</span><strong>3</strong><small>Non connectés à un régisseur</small></article>
+  <article class="stat-card"><span>État du service</span><strong class="status-text">Prototype</strong><small>Pas encore publié</small></article>
+ </section>
+ <div class="admin-layout">
+  <section class="admin-panel">
+   <div class="panel-heading"><div><span class="section-kicker">BIBLIOTHÈQUE</span><h2>Gérer le catalogue</h2></div><span class="count" id="countLabel">10 titres</span></div>
+   <p id="adminStatus" class="admin-status" role="status">Connexion au serveur…</p>
+   <form id="addForm" class="add-form">
+    <label>Titre du contenu<input id="newTitle" required maxlength="70" placeholder="Ex. Les Chroniques de PIREX"></label>
+    <div class="form-row"><label>Type<select id="newType"><option value="film">Film</option><option value="series">Série</option><option value="anime">Anime</option><option value="cartoon">Dessin animé</option><option value="tv">TV</option></select></label><label>Année<input id="newYear" type="number" min="1900" max="2100" value="2026"></label></div>
+    <label>Résumé<textarea id="newDesc" rows="3" maxlength="240" placeholder="Petit résumé du contenu..."></textarea></label>
+    <label>Affiche (adresse HTTPS, facultative)<input id="newPoster" type="url" placeholder="https://exemple.com/affiche.jpg"></label>
+    <label class="license-check"><input id="newLicensed" type="checkbox"> Les droits de diffusion ont été vérifiés</label>
+    <button class="button primary" type="submit">＋ Ajouter au catalogue partagé</button>
+   </form>
+   <div class="table-wrap"><table><thead><tr><th>Titre</th><th>Type</th><th>Année</th><th>Droits</th><th>Vidéo</th><th>Actions</th></tr></thead><tbody id="titleRows"></tbody></table></div>
+   <p class="admin-hint">V9 : téléversement local de vidéos MP4, WebM ou OGG (500 Mo maximum). Utilise uniquement des médias que tu as le droit d’héberger et de diffuser. Les fichiers restent sur ce serveur de développement.</p>
+  </section>
+  <aside class="admin-side">
+   <section class="admin-panel"><span class="section-kicker">PIREX LIVE</span><h2>Chaînes TV</h2><div class="manage-item"><span><b>6 chaînes exemples</b><small>Flux non connectés</small></span><span class="tag pending">À configurer</span></div><p class="admin-hint">Pour activer une chaîne, il faudra un flux stable et une autorisation écrite du diffuseur.</p></section>
+   <section class="admin-panel"><span class="section-kicker">MONÉTISATION · V12</span><h2>Gestion des annonces</h2><form id="adForm" class="add-form"><label>Titre<input id="adTitle" maxlength="80" required placeholder="Annonce partenaire"></label><label>Texte<input id="adBody" maxlength="240" required placeholder="Découvrez cette offre…"></label><label>Emplacement<select id="adPlacement"><option value="home">Accueil</option><option value="catalog">Catalogue</option><option value="preplay">Avant lecture (prévu)</option></select></label><label>Image HTTPS (facultatif)<input id="adImage" type="url" placeholder="https://…"></label><label>Destination HTTPS (facultatif)<input id="adTarget" type="url" placeholder="https://…"></label><button class="button primary" type="submit">＋ Créer l’annonce</button></form><p id="adStatus" class="admin-status" role="status"></p><div id="adRows" class="ad-admin-list"></div><p class="admin-hint">Statistiques de démonstration : impressions et clics comptabilisés par PIREX. Aucun revenu réel ni réseau publicitaire n’est connecté. Toute annonce doit être autorisée et adaptée au public.</p></section>
+   <section class="admin-panel"><span class="section-kicker">COMPTES · V17</span><h2>Gestion des utilisateurs</h2><p id="userStatus" class="admin-status" role="status">Chargement des comptes…</p><div id="userRows" class="ad-admin-list"></div><p class="admin-hint">Les rôles donnent accès aux fonctions d’administration. Attribue ce rôle uniquement aux personnes de confiance.</p></section>
+   <section class="admin-panel"><span class="section-kicker">CONFIGURATION · V18</span><h2>Paramètres du site</h2><form id="settingsForm" class="add-form"><label>Nom du site<input id="settingName" maxlength="50" required></label><label>Slogan<input id="settingTagline" maxlength="120" required></label><label>Annonce générale<input id="settingAnnouncement" maxlength="300" placeholder="Message affiché aux visiteurs (facultatif)"></label><label class="license-check"><input id="settingMaintenance" type="checkbox"> Mode maintenance (à activer seulement pendant une intervention)</label><button class="button primary" type="submit">Enregistrer les paramètres</button></form><p id="settingsStatus" class="admin-status" role="status"></p></section>
+   <section class="admin-panel"><span class="section-kicker">COMMUNICATION · V18</span><h2>Notifications</h2><form id="notifyForm" class="add-form"><label>Titre<input id="notifyTitle" maxlength="100" required></label><label>Message<textarea id="notifyBody" maxlength="500" rows="3" required></textarea></label><button class="button primary" type="submit">Envoyer aux utilisateurs</button></form><p id="notifyStatus" class="admin-status" role="status">Les notifications sont enregistrées dans les comptes.</p></section>
+   <section class="admin-panel"><span class="section-kicker">MODÉRATION · V18</span><h2>Signalements</h2><p id="reportStatus" class="admin-status" role="status">Chargement des signalements…</p><div id="reportRows" class="ad-admin-list"></div></section>
+   <section class="admin-panel checklist"><span class="section-kicker">PROCHAINES ÉTAPES</span><h2>Avant le lancement</h2><p>○ Backend et base de données</p><p>○ Comptes et authentification</p><p>○ Droits de diffusion des contenus</p><p>○ Lecteur vidéo et hébergement</p><p>○ Publicités et conformité</p><p>○ Tests de sécurité et publication</p></section>
+  </aside>
+ </div>
+</main>
+<script src="admin.js"></script>
+</body></html>

@@ -1,0 +1,28 @@
+{
+  "name": "pirex-streaming-platform",
+  "version": "1.0.0-rc.1",
+  "private": true,
+  "description": "PIREX release candidate: streaming platform development starter and deployment preparation",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js",
+    "create-admin": "node create-admin.js",
+    "check": "node scripts/preflight.js",
+    "test": "node --test",
+    "migrate:sqlite": "node scripts/migrate-to-sqlite.js",
+    "backup": "node scripts/backup-data.js",
+    "release:check": "npm test && npm run check"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "dependencies": {
+    "dotenv": "^16.4.7",
+    "express": "^4.21.2",
+    "express-rate-limit": "^7.5.0",
+    "helmet": "^8.0.0",
+    "multer": "^1.4.5-lts.1",
+    "better-sqlite3": "^11.8.1"
+  }
+}

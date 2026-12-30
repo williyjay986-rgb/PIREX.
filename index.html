@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#090611">
+  <meta name="description" content="PIREX — découvre films, séries, animes et chaînes autorisées dans une interface simple et moderne.">
+  <meta name="color-scheme" content="dark">
+  <link rel="manifest" href="app.webmanifest">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <title>PIREX — Entertainment Without Limits</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#catalogue">Aller au catalogue</a>
+  <div class="ambient ambient-one"></div><div class="ambient ambient-two"></div>
+  <header class="topbar">
+    <a class="brand" href="#" aria-label="PIREX accueil"><span class="brand-mark">P</span><span>PIREX</span></a>
+    <nav class="main-nav" id="mainNavigation" aria-label="Navigation principale">
+      <button class="nav-link active" data-view="home" data-i18n="home">Accueil</button>
+      <button class="nav-link" data-view="films" data-i18n="films">Films</button>
+      <button class="nav-link" data-view="series" data-i18n="series">Séries</button>
+      <button class="nav-link" data-view="anime" data-i18n="anime">Animes</button>
+      <button class="nav-link" data-view="tv" data-i18n="tv">TV en direct</button>
+      <button class="nav-link" data-view="saved" data-i18n="myList">Ma liste</button>
+    </nav>
+    <div class="top-actions">
+      <label class="search"><span>⌕</span><input id="searchInput" placeholder="Rechercher sur PIREX..." aria-label="Rechercher"></label>
+      <select id="languageSelect" aria-label="Langue"><option value="fr">FR</option><option value="en">EN</option><option value="es">ES</option><option value="ht">HT</option><option value="ja">日本語</option><option value="pt">PT</option></select>
+      <a class="avatar" href="profile.html" aria-label="Profil">P</a>
+    </div>
+    <a class="account-link" href="account.html">Connexion</a><button class="mobile-menu" id="mobileMenu" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="mainNavigation">☰</button>
+  </header>
+
+  <main>
+    <section class="hero" id="hero">
+      <div class="hero-copy">
+        <div class="eyebrow"><span class="live-dot"></span> <span data-i18n="streamingWorld">TON UNIVERS DE STREAMING</span></div>
+        <h1>PIREX<span class="purple-dot">.</span></h1>
+        <p class="tagline" data-i18n="tagline">Entertainment Without Limits.</p>
+        <p class="hero-description" data-i18n="heroText">Films, séries, animes et télévision en direct réunis au même endroit.</p>
+        <div class="hero-buttons">
+          <button class="button primary" id="exploreBtn">▶ <span data-i18n="explore">Explorer le catalogue</span></button>
+          <button class="button secondary" id="aboutBtn" data-i18n="discover">Découvrir PIREX</button>
+        </div>
+        <div class="hero-meta"><span>✦ HD READY</span><span>•</span><span data-i18n="freeAccess">Accès gratuit</span><span>•</span><span>WEB + MOBILE</span></div>
+      </div>
+      <div class="hero-art" aria-label="Illustration abstraite de science-fiction">
+        <div class="orbit orbit-a"></div><div class="orbit orbit-b"></div>
+        <div class="hero-monogram">P</div><div class="hero-glow"></div>
+        <div class="floating-chip chip-top">PIREX ORIGINALS</div><div class="floating-chip chip-bottom">WATCH • DISCOVER • REPEAT</div>
+      </div>
+      <div class="hero-pagination"><i class="selected"></i><i></i><i></i></div>
+    </section>
+
+    <div class="ad-slot"><span class="ad-label" data-i18n="adLabel">ESPACE PUBLICITAIRE</span><strong data-i18n="adDemo">Votre publicité pourrait apparaître ici</strong><small data-i18n="adNote">Emplacement de démonstration — aucune publicité réelle n'est diffusée.</small></div>
+
+    <section class="content-section" id="catalogue">
+      <div class="section-heading"><div><span class="section-kicker" data-i18n="curated">SÉLECTION PIREX</span><h2 id="sectionTitle" data-i18n="trending">Tendances du moment</h2></div><button class="text-button" id="seeAll" data-i18n="seeAll">Tout explorer ↗</button></div>
+      <div class="filter-row" id="filters">
+        <button class="filter active" data-filter="all" data-i18n="all">Tout</button>
+        <button class="filter" data-filter="film" data-i18n="films">Films</button>
+        <button class="filter" data-filter="series" data-i18n="series">Séries</button>
+        <button class="filter" data-filter="anime" data-i18n="anime">Animes</button>
+        <button class="filter" data-filter="cartoon" data-i18n="cartoons">Dessins animés</button>
+      </div>
+      <div class="catalog-grid" id="catalogGrid"></div>
+      <div class="empty-state" id="emptyState" hidden><span>✧</span><h3 data-i18n="nothingFound">Aucun titre trouvé</h3><p data-i18n="tryAnother">Essaie un autre mot-clé ou une autre catégorie.</p></div>
+    </section>
+
+    <section class="tv-section" id="tvSection">
+      <div class="section-heading"><div><span class="section-kicker">PIREX LIVE</span><h2 data-i18n="liveChannels">Chaînes en direct</h2></div><button class="text-button" data-view-link="tv" data-i18n="allChannels">Toutes les chaînes ↗</button></div>
+      <div class="channel-grid" id="channelGrid"></div>
+      <p class="legal-note" data-i18n="rightsNote">Les chaînes affichées sont des exemples de démonstration. La diffusion réelle nécessite l'autorisation des détenteurs de droits.</p>
+    </section>
+
+    <section class="feature-strip">
+      <div><b>✦</b><strong data-i18n="free">100 % gratuit</strong><small data-i18n="freeSub">Financé par la publicité</small></div>
+      <div><b>◎</b><strong data-i18n="multilingual">Multilingue</strong><small>FR · EN · ES · HT · JA · PT</small></div>
+      <div><b>▣</b><strong data-i18n="everywhere">Partout avec vous</strong><small>Web · Android · iOS</small></div>
+      <div><b>♡</b><strong data-i18n="favorites">Vos favoris</strong><small data-i18n="favoritesSub">Retrouvez vos titres</small></div>
+    </section>
+  </main>
+
+  <footer><a class="brand footer-brand" href="#"><span class="brand-mark">P</span><span>PIREX</span></a><p data-i18n="footerLine">Entertainment Without Limits.</p><span>© 2026 PIREX · <span data-i18n="demo">Prototype de démonstration</span></span><a class="footer-legal" href="README.md">Informations du prototype</a></footer>
+
+  <div class="modal-backdrop" id="modalBackdrop" hidden>
+    <section class="detail-modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <button class="close-modal" id="closeModal" aria-label="Fermer">×</button>
+      <div class="modal-art" id="modalArt"></div>
+      <div class="modal-content"><span class="section-kicker" id="modalType">PIREX</span><h2 id="modalTitle"></h2><p id="modalDescription"></p><div class="modal-actions"><button class="button primary" id="playButton">▶ <span data-i18n="playTrailer">Lire l'aperçu</span></button><button class="button secondary" id="saveButton">♡ <span data-i18n="addList">Ajouter à ma liste</span></button><a class="detail-link" id="detailLink" href="details.html?id=1">Voir la fiche →</a></div><small class="demo-warning" data-i18n="playerNote">Aperçu de prototype : aucun film ou épisode sous licence n'est intégré.</small></div>
+    </section>
+  </div>
+  <div class="toast" id="toast" role="status"></div>
+  <script src="app.js"></script>
+</body>
+</html>
