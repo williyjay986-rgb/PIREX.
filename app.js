@@ -26,7 +26,7 @@ function t(k){return (translations[$("#languageSelect").value]||translations.fr)
 function applyLanguage(){document.querySelectorAll("[data-i18n]").forEach(el=>{const key=el.dataset.i18n;if(translations[$("#languageSelect").value][key])el.textContent=t(key)});$("#searchInput").placeholder=$("#languageSelect").value==="en"?"Search PIREX...":"Rechercher sur PIREX...";render()}
 let tvmazeTitles = [];
 function render(){
- let data=titles.filter(x=>(currentView==="saved"?saved.includes(x.id):currentView==="films"?x.type==="film":currentView==="series"?x.type==="series":currentView==="anime"?x.type==="anime":currentView==="tv"?false:true));
+ let data=[...titles,...tvmazeTitles].filter(x=>
  if(currentFilter!=="all"&&currentView==="home")data=data.filter(x=>x.type===currentFilter);
  const q=$("#searchInput").value.trim().toLowerCase();if(q)data=data.filter(x=>(x.title+" "+x.genre).toLowerCase().includes(q));
  $("#catalogGrid").innerHTML=data.map(x=>`<article class="poster-card" data-id="${x.id}"><div class="poster" style="--c1:${x.c1};--c2:${x.c2}" data-symbol="${x.symbol}"><span class="poster-type">${labelType(x.type)}</span><span class="poster-title">${x.title}</span><button class="save-mini" data-save="${x.id}" aria-label="Favori">${saved.includes(x.id)?"♥":"♡"}</button></div><div class="card-info"><span>${x.year} · ${x.genre}</span><span>HD</span></div></article>`).join("");
