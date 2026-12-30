@@ -24,6 +24,7 @@ let saved=JSON.parse(localStorage.getItem("pirex-saved")||"[]");
 const $=s=>document.querySelector(s);
 function t(k){return (translations[$("#languageSelect").value]||translations.fr)[k]||translations.fr[k]||k}
 function applyLanguage(){document.querySelectorAll("[data-i18n]").forEach(el=>{const key=el.dataset.i18n;if(translations[$("#languageSelect").value][key])el.textContent=t(key)});$("#searchInput").placeholder=$("#languageSelect").value==="en"?"Search PIREX...":"Rechercher sur PIREX...";render()}
+let tvmazeTitles = [];
 function render(){
  let data=titles.filter(x=>(currentView==="saved"?saved.includes(x.id):currentView==="films"?x.type==="film":currentView==="series"?x.type==="series":currentView==="anime"?x.type==="anime":currentView==="tv"?false:true));
  if(currentFilter!=="all"&&currentView==="home")data=data.filter(x=>x.type===currentFilter);
