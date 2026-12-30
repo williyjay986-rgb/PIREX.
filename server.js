@@ -24,7 +24,7 @@ fs.mkdirSync(DB_DIR, { recursive: true, mode: 0o700 });
 const sql = new Database(SQLITE_FILE);
 sql.pragma('journal_mode = WAL');
 sql.pragma('foreign_keys = ON');
-sql.exec(fs.readFileSync(path.join(__dirname, 'scripts', 'schema.sql'), 'utf8'));
+sql.exec(fs.readFileSync(path.join(__dirname, 'schema.sql'), 'utf8'));
 
 // Migration initiale automatique et non destructive du JSON V15 vers SQLite.
 const existingRows = sql.prepare('SELECT COUNT(*) AS n FROM users').get().n;
