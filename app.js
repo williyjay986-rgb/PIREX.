@@ -29,7 +29,7 @@ function render(){
  let data=[...titles,...tvmazeTitles].filter(x=>
  if(currentFilter!=="all"&&currentView==="home")data=data.filter(x=>x.type===currentFilter);
  const q=$("#searchInput").value.trim().toLowerCase();if(q)data=data.filter(x=>(x.title+" "+x.genre).toLowerCase().includes(q));
- $("#catalogGrid").innerHTML=data.map(x=>`<article class="poster-card" data-id="${x.id}"><div class="poster" style="--c1:${x.c1};--c2:${x.c2}" data-symbol="${x.symbol}"><span class="poster-type">${labelType(x.type)}</span><span class="poster-title">${x.title}</span><button class="save-mini" data-save="${x.id}" aria-label="Favori">${saved.includes(x.id)?"♥":"♡"}</button></div><div class="card-info"><span>${x.year} · ${x.genre}</span><span>HD</span></div></article>`).join("");
+ $("#catalogGrid").innerHTML=data.map(x=>`<article class="poster-card" data-id="${x.id}"><div class="poster" style="--c1:${x.c1};--c2:${x.c2};${x.image?`background-image:url('${x.image}');background-size:cover;background-position:center;`:''}" data-symbol="${x.image?'':x.symbol}">
  $("#emptyState").hidden=!!data.length;
  $("#sectionTitle").textContent=currentView==="saved"?t("myList"):currentView==="tv"?t("liveChannels"):currentView==="home"?t("trending"):({films:t("films"),series:t("series"),anime:t("anime")}[currentView]||t("trending"));
  $("#tvSection").style.display=currentView==="home"||currentView==="tv"?"block":"none";
