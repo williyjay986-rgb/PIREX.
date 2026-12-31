@@ -43,15 +43,6 @@ function render(){
  $("#filters").style.display=currentView==="home"?"flex":"none";
 }
 
- let data=[...titles,...tvmazeTitles].filter(x=>
- if(currentFilter!=="all"&&currentView==="home")data=data.filter(x=>x.type===currentFilter);
- const q=$("#searchInput").value.trim().toLowerCase();if(q)data=data.filter(x=>(x.title+" "+x.genre).toLowerCase().includes(q));
- $("#catalogGrid").innerHTML=data.map(x=>`<article class="poster-card" data-id="${x.id}"><div class="poster" style="--c1:${x.c1};--c2:${x.c2};${x.image?`background-image:url('${x.image}');background-size:cover;background-position:center;`:''}" data-symbol="${x.image?'':x.symbol}">
- $("#emptyState").hidden=!!data.length;
- $("#sectionTitle").textContent=currentView==="saved"?t("myList"):currentView==="tv"?t("liveChannels"):currentView==="home"?t("trending"):({films:t("films"),series:t("series"),anime:t("anime")}[currentView]||t("trending"));
- $("#tvSection").style.display=currentView==="home"||currentView==="tv"?"block":"none";
- $("#filters").style.display=currentView==="home"?"flex":"none";
-}
 function labelType(type){return ({film:t("films"),series:t("series"),anime:t("anime"),cartoon:t("cartoons")})[type]}
 async function loadTVmaze(){
  try{
@@ -66,9 +57,7 @@ async function loadTVmaze(){
    year:show.premiered?Number(show.premiered.slice(0,4)):0,
    genre:show.genres?.[0]||"Série",
    symbol:"▶",
-   c1:"#46206e",
-   c2:"#090b2c",
-   desc:(show.summary||"Description indisponible").replace(/<[^>]*>/g,""),
+   c1:"#46206e",.summary||"Description indisponible").replace(/<[^>]*>/g,""),
    image:show.image?.medium||null
   }));
 
