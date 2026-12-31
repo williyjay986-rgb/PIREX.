@@ -57,7 +57,59 @@ async function loadTVmaze(){
    year:show.premiered?Number(show.premiered.slice(0,4)):0,
    genre:show.genres?.[0]||"Série",
    symbol:"▶",
-   c1:"#46206e",.summary||"Description indisponible").replace(/<[^>]*>/g,""),
+   async function loadTVmaze(){
+ try{
+  const response=await fetch("https://api.tvmaze.com/shows?page=0");
+  if(!response.ok) throw new Error("Erreur API");
+
+  const shows=await response.json();
+
+  tvmazeTitles=shows.slice(0,100).map(show=>({
+   id:10000+show.id,
+   title:show.name,
+   type:"series",
+   year:show.premiered?Number(show.premiered.slice(0,4)):0,
+   genre:show.genres?.[0]||"Série",
+   symbol:"▶",
+   c1:"#46206e",
+   c2:"#090b2c",
+   desc:(show.summary||"Description indisponible").replace(/<[^>]*>/g,""),
+   image:show.image?.medium||null
+  }));
+
+  render();
+
+ }catch(error){
+  console.error("Erreur TVmaze :",error);
+  showToast("Impossible de charger les séries.");
+ }
+   }
+ try{
+  const response=await fetch("https://api.tvmaze.com/shows?page=0");
+  if(!response.ok) throw new Error("Erreur API");
+
+  const shows= response.json();
+
+  tvmazeTitles=shows.slice(0,100).map(show=>({
+   id:10000+show.id,
+   title:show.name,
+   type:"series",
+   year:show.premiered?Number(show.premiered.slice(0,4)):0,
+   genre:show.genres?.[0]||"Série",
+   symbol:"▶",
+   c1:"#46206e",
+   c2:"#090b2c",
+   desc:(show.summary||"Description indisponible").replace(/<[^>]*>/g,""),
+   image:show.image?.medium||null
+  }));
+
+  render();
+
+ }catch(error){
+  console.error("Erreur TVmaze :",error);
+  showToast("Impossible de charger les séries.");
+ }
+   }
    image:show.image?.medium||null
   }));
 
