@@ -9,6 +9,10 @@ const titles = [
  {id:8,title:"Planète P'tits",type:"cartoon",year:2022,genre:"Famille",symbol:"★",c1:"#286d86",c2:"#39215d",desc:"De petites créatures explorent les planètes et apprennent à travailler ensemble."},
  {id:9,title:"La Cité invisible",type:"film",year:2025,genre:"Aventure",symbol:"⌘",c1:"#25426d",c2:"#160b29",desc:"Un cartographe trouve une ville absente de toutes les cartes connues."},
  {id:10,title:"Après l'orage",type:"series",year:2023,genre:"Drame",symbol:"☾",c1:"#45546e",c2:"#171025",desc:"Une famille tente de reconstruire sa vie après un bouleversement inattendu."}
+ {id:11,title:"Le Royaume oublié",type:"film",year:2025,genre:"Fantastique",symbol:"♛",c1:"#55266e",c2:"#10051f",desc:"Un jeune héros découvre un royaume magique oublié."},
+{id:12,title:"Mission Zéro",type:"film",year:2025,genre:"Action",symbol:"⚔",c1:"#263e72",c2:"#090b20",desc:"Une équipe doit accomplir une mission impossible."},
+{id:13,title:"Au-delà des étoiles",type:"film",year:2024,genre:"Science-fiction",symbol:"✦",c1:"#174b75",c2:"#090b2c",desc:"Un voyage spatial révèle un secret extraordinaire."},
+{id:14,title:"La Dernière Nuit",type:"film",year:2025,genre:"Mystère",symbol:"☾",c1:"#45304f",c2:"#080611",desc:"Une nuit mystérieuse bouleverse la vie d'une ville."}
 ];
 const channels=[["P1","PIREX ONE","Divertissement"],["ACT","ACTION+","Cinéma"],["N24","NEWS 24","Actualités"],["SP","SPORT LIVE","Sport"],["MUS","MUSIC BOX","Musique"],["KID","KIDS PLANET","Jeunesse"]];
 const translations={
