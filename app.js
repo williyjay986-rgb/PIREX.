@@ -36,6 +36,30 @@ function render(){
  $("#filters").style.display=currentView==="home"?"flex":"none";
 }
 function labelType(type){return ({film:t("films"),series:t("series"),anime:t("anime"),cartoon:t("cartoons")})[type]}
+async function loadTVmaze(){
+ try{
+  const response=await fetch("https://api.tvmaze.com/shows?page=0");
+  if(!response.ok) throw new Error("Erreur API");
+  const shows=await response.json();
+
+  tvmazeTitles=shows.slice(0,100).map(show=>({
+   id:10000+show.id,
+   title:show.name,
+   type:"series",
+   year:show.premiered?Number(show.premiered.slice(0,4)):0,
+   genre:show.genres?.[0]||"Série",
+   symbol:"▶",
+   c1:"#46206e",
+   c2:"#090b2c",
+   desc:(show.summary||"Description indisponible").replace(/<[^>]*>/g,""),
+   image:show.image?.medium||null
+  }));
+
+  render();
+ }catch(error){
+  showToast("Impossible de charger les séries.");
+ }
+}
 function renderChannels(){$("#channelGrid").innerHTML=channels.map(c=>`<button class="channel" data-channel="${c[1]}"><span class="channel-logo">${c[0]}</span><strong>${c[1]}</strong><small>${c[2]}</small></button>`).join("")}
 function setView(view){currentView=view;currentFilter="all";document.querySelectorAll(".nav-link").forEach(b=>b.classList.toggle("active",b.dataset.view===view));document.querySelectorAll(".filter").forEach(b=>b.classList.toggle("active",b.dataset.filter==="all"));render();$("#catalogue").scrollIntoView({behavior:"smooth",block:"start"})}
 function showToast(msg){const el=$("#toast");el.textContent=msg;el.classList.add("show");setTimeout(()=>el.classList.remove("show"),2200)}
