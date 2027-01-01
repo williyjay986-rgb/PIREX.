@@ -28,9 +28,8 @@ let saved=JSON.parse(localStorage.getItem("pirex-saved")||"[]");
 const $=s=>document.querySelector(s);
 function t(k){return (translations[$("#languageSelect").value]||translations.fr)[k]||translations.fr[k]||k}
 function applyLanguage(){document.querySelectorAll("[data-i18n]").forEach(el=>{const key=el.dataset.i18n;if(translations[$("#languageSelect").value][key])el.textContent=t(key)});$("#searchInput").placeholder=$("#languageSelect").value==="en"?"Search PIREX...":"Rechercher sur PIREX...";render()}
-let tvmazeTitles = [];
 function render(){
- let data=[...titles,...tvmazeTitles].filter(x=>(currentView==="saved"?saved.includes(x.id):currentView==="films"?x.type==="film":currentView==="series"?x.type==="series":currentView==="anime"?x.type==="anime":currentView==="tv"?false:true));
+ let data=[...titles].filter(x=>(currentView==="saved"?saved.includes(x.id):currentView==="films"?x.type==="film":currentView==="series"?x.type==="series":currentView==="anime"?x.type==="anime":currentView==="tv"?false:true));
 
  if(currentFilter!=="all"&&currentView==="home")data=data.filter(x=>x.type===currentFilter);
 
@@ -54,74 +53,8 @@ async function loadTVmaze(){
   if(!response.ok) throw new Error("Erreur API");
   const shows=await response.json();
 
-  tvmazeTitles=shows.slice(0,100).map(show=>({
-   id:10000+show.id,
-   title:show.name,
-   type:"series",
-   year:show.premiered?Number(show.premiered.slice(0,4)):0,
-   genre:show.genres?.[0]||"Série",
-   symbol:"▶",
-   async function loadTVmaze(){
- try{
-  const response=await fetch("https://api.tvmaze.com/shows?page=0");
-  if(!response.ok) throw new Error("Erreur API");
 
-  const shows=await response.json();
-
-  tvmazeTitles=shows.slice(0,100).map(show=>({
-   id:10000+show.id,
-   title:show.name,
-   type:"series",
-   year:show.premiered?Number(show.premiered.slice(0,4)):0,
-   genre:show.genres?.[0]||"Série",
-   symbol:"▶",
-   c1:"#46206e",
-   c2:"#090b2c",
-   desc:(show.summary||"Description indisponible").replace(/<[^>]*>/g,""),
-   image:show.image?.medium||null
-  }));
-
-  render();
-
- }catch(error){
-  console.error("Erreur TVmaze :",error);
-  showToast("Impossible de charger les séries.");
- }
-   }
- try{
-  const response=await fetch("https://api.tvmaze.com/shows?page=0");
-  if(!response.ok) throw new Error("Erreur API");
-
-  const shows= response.json();
-
-  tvmazeTitles=shows.slice(0,100).map(show=>({
-   id:10000+show.id,
-   title:show.name,
-   type:"series",
-   year:show.premiered?Number(show.premiered.slice(0,4)):0,
-   genre:show.genres?.[0]||"Série",
-   symbol:"▶",
-   c1:"#46206e",
-   c2:"#090b2c",
-   desc:(show.summary||"Description indisponible").replace(/<[^>]*>/g,""),
-   image:show.image?.medium||null
-  }));
-
-  render();
-
- }catch(error){
-  console.error("Erreur TVmaze :",error);
-  showToast("Impossible de charger les séries.");
- }
-   }
-   image:show.image?.medium||null
-  }));
-
-  render();
- }catch(error){
-  showToast("Impossible de charger les séries.");
- }
-}
+   
 function renderChannels(){$("#channelGrid").innerHTML=channels.map(c=>`<button class="channel" data-channel="${c[1]}"><span class="channel-logo">${c[0]}</span><strong>${c[1]}</strong><small>${c[2]}</small></button>`).join("")}
 function setView(view){currentView=view;currentFilter="all";document.querySelectorAll(".nav-link").forEach(b=>b.classList.toggle("active",b.dataset.view===view));document.querySelectorAll(".filter").forEach(b=>b.classList.toggle("active",b.dataset.filter==="all"));render();$("#catalogue").scrollIntoView({behavior:"smooth",block:"start"})}
 function showToast(msg){const el=$("#toast");el.textContent=msg;el.classList.add("show");setTimeout(()=>el.classList.remove("show"),2200)}
@@ -144,7 +77,8 @@ document.querySelectorAll("[data-view-link]").forEach(b=>b.addEventListener("cli
 $("#mobileMenu").addEventListener("click",()=>{const nav=$(".main-nav");const open=nav.classList.toggle("open");$("#mobileMenu").setAttribute("aria-expanded",String(open));$("#mobileMenu").setAttribute("aria-label",open?"Fermer le menu":"Ouvrir le menu")});
 document.querySelectorAll(".nav-link").forEach(b=>b.addEventListener("click",()=>{if(window.matchMedia("(max-width:760px)").matches){$(".main-nav").classList.remove("open");$("#mobileMenu").setAttribute("aria-expanded","false");$("#mobileMenu").setAttribute("aria-label","Ouvrir le menu")}}));
 if("serviceWorker" in navigator && location.protocol.startsWith("http")){window.addEventListener("load",()=>navigator.serviceWorker.register("/sw.js").catch(()=>{}));}
-renderChannels();render();loadTVmaze();
+renderChannels();
+render();
 
 // V12: afficher une annonce active gérée depuis PIREX Studio.
 (async()=>{const slot=document.querySelector('.ad-slot');if(!slot)return;try{const r=await fetch('/api/ads?placement=home');if(!r.ok)return;const {ads=[]}=await r.json();const ad=ads[0];if(!ad)return;slot.innerHTML=`<span class="ad-label">PUBLICITÉ</span><strong></strong><small></small>`;slot.querySelector('strong').textContent=ad.title;slot.querySelector('small').textContent=ad.body;fetch(`/api/ads/${encodeURIComponent(ad.id)}/impression`,{method:'POST'}).catch(()=>{});if(ad.imageUrl){const img=document.createElement('img');img.src=ad.imageUrl;img.alt='';img.loading='lazy';img.style.cssText='max-height:70px;max-width:100%;object-fit:contain;margin:8px auto;display:block';slot.append(img);}if(ad.targetUrl){slot.style.cursor='pointer';slot.setAttribute('role','link');slot.tabIndex=0;const go=()=>{fetch(`/api/ads/${encodeURIComponent(ad.id)}/click`,{method:'POST'}).catch(()=>{});window.open(ad.targetUrl,'_blank','noopener,noreferrer');};slot.addEventListener('click',go);slot.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();go();}});}}catch{}})();
